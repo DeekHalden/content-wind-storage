@@ -1,1 +1,2 @@
 # nuxtship-template
+# nuxt-landing

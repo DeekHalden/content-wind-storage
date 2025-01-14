@@ -49,65 +49,67 @@ function checkout() {
         <p>Тут Ви можете змінити бажану кількість книжок</p>
       </template>
     </SharedSectionhead>
-    <UCard class="w-full mt-4 lg:mt-12">
-      <template #header>
-        <h3 class="text-lg font-semibold">Кошик книжок</h3>
-      </template>
+    <ClientOnly>
+      <UCard class="w-full mt-4 lg:mt-12">
+        <template #header>
+          <h3 class="text-lg font-semibold">Кошик книжок</h3>
+        </template>
 
-      <div v-if="cart.length === 0" class="text-gray-500 text-center py-4">
-        Кошик порожній
-      </div>
+        <div v-if="cart.length === 0" class="text-gray-500 text-center py-4">
+          Кошик порожній
+        </div>
 
-      <div v-else class="space-y-3">
-        <div
-          v-for="item in mappedBooks"
-          :key="item.id"
-          class="flex justify-between items-start"
-        >
-          <ULink
-            :to="item.link"
-            class="flex justify-between items-start flex-1"
+        <div v-else class="space-y-3">
+          <div
+            v-for="item in mappedBooks"
+            :key="item.id"
+            class="flex justify-between items-start"
           >
-            <div>
-              <p class="text-sm font-semibold">{{ item.bookName }}</p>
-              <div class="flex items-center space-x-3 mt-1">
-                <UBadge :label="item.name" color="gray" class="text-xs" />
-                <p class="text-sm font-semibold">
-                  {{ item.price }} грн x {{ item.count }}
-                </p>
+            <ULink
+              :to="item.link"
+              class="flex justify-between items-start flex-1"
+            >
+              <div>
+                <p class="text-sm font-semibold">{{ item.bookName }}</p>
+                <div class="flex items-center space-x-3 mt-1">
+                  <UBadge :label="item.name" color="gray" class="text-xs" />
+                  <p class="text-sm font-semibold">
+                    {{ item.price }} грн x {{ item.count }}
+                  </p>
+                </div>
               </div>
-            </div>
-          </ULink>
+            </ULink>
 
+            <UButton
+              color="red"
+              variant="ghost"
+              size="xs"
+              @click="removeFromCart(item)"
+            >
+              ✕
+            </UButton>
+          </div>
+        </div>
+
+        <template v-if="mappedBooks.length > 0">
+          <hr class="my-4" />
+          <div class="flex justify-between items-end">
+            <p class="text-sm font-semibold">Всього:</p>
+            <p class="text-lg font-bold">{{ getTotal() }} грн</p>
+          </div>
+        </template>
+
+        <div class="flex justify-end">
           <UButton
-            color="red"
-            variant="ghost"
-            size="xs"
-            @click="removeFromCart(item)"
+            class="mt-4 text-center"
+            :disabled="mappedBooks.length === 0"
+            color="primary"
+            @click="checkout"
           >
-            ✕
+            Оформити замовлення
           </UButton>
         </div>
-      </div>
-
-      <template v-if="mappedBooks.length > 0">
-        <hr class="my-4" />
-        <div class="flex justify-between items-end">
-          <p class="text-sm font-semibold">Всього:</p>
-          <p class="text-lg font-bold">{{ getTotal() }} грн</p>
-        </div>
-      </template>
-
-      <div class="flex justify-end">
-        <UButton
-          class="mt-4 text-center"
-          :disabled="mappedBooks.length === 0"
-          color="primary"
-          @click="checkout"
-        >
-          Оформити замовлення
-        </UButton>
-      </div>
-    </UCard>
+      </UCard>
+    </ClientOnly>
   </SharedContainer>
 </template>

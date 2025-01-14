@@ -46,7 +46,7 @@ function checkout() {
     <SharedSectionhead>
       <template v-slot:title>Кошик книжок</template>
       <template v-slot:desc>
-        <p>Тут Ви можете змінити бажану кількість книжок</p>
+        Тут Ви можете змінити бажану кількість книжок
       </template>
     </SharedSectionhead>
     <ClientOnly>

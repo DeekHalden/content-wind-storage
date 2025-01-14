@@ -1,9 +1,0 @@
-name: "Психологія сім'ї: техніки підтримки родини"
-description: "Книга 2"
-id: "2"
-button:
-  text: "Деталі"
-  link: "/books/book-2"
-price: "300 грн"
-popular: false
-image: "/img/books/psykologia-simi.jpg"

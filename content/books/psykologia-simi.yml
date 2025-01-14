@@ -1,0 +1,25 @@
+name: "Психологія сім'ї: техніки підтримки родини"
+description: "Книга 2"
+id: "psykologia-simi"
+variants:
+  - id: "psykologia-simi-ebook"
+    type: "Ebook"
+    name: "Електронна книга"
+    price: 360
+    link: "/purchase/ebook/great-adventure"
+  - id: "psykologia-simi-paperback"
+    type: "Paperback"
+    name: "М'яка обкладинка"
+    price: 360
+    link: "/purchase/paperback/great-adventure"
+  - id: "psykologia-simi-strong-paperback"
+    type: "Strong Paperback"
+    name: "Тверда обкладинка"
+    price: 440
+    link: "/purchase/strong-paperback/great-adventure"
+button:
+  text: "Деталі"
+  link: "/books/psykologia-simi"
+price: "300 грн"
+popular: false
+image: "/img/books/psykologia-simi.jpg"

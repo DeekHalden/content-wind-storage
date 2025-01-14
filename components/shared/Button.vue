@@ -29,7 +29,7 @@ const styles = {
 <template>
   <button
     :class="[
-      'rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 disabled:opacity-50 disabled:cursor-not-allowed',
+      'rounded text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200 disabled:opacity-35 disabled:cursor-not-allowed min-h-8',
       block && 'w-full',
       sizes[size],
       styles[styleName],

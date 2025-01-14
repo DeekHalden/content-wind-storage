@@ -14,8 +14,7 @@ export default defineI18nConfig(() => ({
       },
       footer: {
         copyrights: "Copyright",
-        author: "Gr33nW33n",
-        attribution: "Web3Templates",
+        author: "Тетяна Кулікова",
       },
       index: {
         hero: {

@@ -41,7 +41,6 @@ const isDark = computed({
 
 const open = ref(false);
 const cart = inject("cart");
-console.log(cart.value.length);
 </script>
 
 <template>
@@ -93,9 +92,11 @@ console.log(cart.value.length);
             >
               <UIcon v-if="item.icon" :name="item.icon" />
               {{ item.title }}
-              <UBadge v-if="item.path === '/cart' && cart.length > 0"
-                >{{ cart.length }}
-              </UBadge>
+              <ClientOnly>
+                <UBadge v-if="item.path === '/cart' && cart.length > 0"
+                  >{{ cart.length }}
+                </UBadge>
+              </ClientOnly>
             </a>
           </li>
           <UButton

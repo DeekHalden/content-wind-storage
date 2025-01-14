@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { useLocalStorage } from "@vueuse/core";
-const cart = useLocalStorage("cart", []);
+const cart = useCookie("cart", {
+  default: () => [],
+});
 
 const addToCart = (item: any) => {
   cart.value.push(item);

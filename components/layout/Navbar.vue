@@ -22,6 +22,11 @@ const menuitems = [
     title: t("navbar.contact"),
     path: "/contacts",
   },
+  {
+    title: t("navbar.cart"),
+    path: "/cart",
+    icon: "i-heroicons-shopping-cart-20-solid",
+  },
 ];
 
 const colorMode = useColorMode();
@@ -35,6 +40,8 @@ const isDark = computed({
 });
 
 const open = ref(false);
+const cart = inject("cart");
+console.log(cart.value.length);
 </script>
 
 <template>
@@ -73,16 +80,22 @@ const open = ref(false);
         class="w-full lg:w-auto mt-2 lg:flex lg:mt-0"
         :class="{ block: open, hidden: !open }"
       >
-        <ul class="flex flex-col lg:flex-row lg:gap-3">
+        <ul
+          class="flex flex-col lg:flex-row lg:gap-3 items-end lg:items-center"
+        >
           <li v-for="item of menuitems">
             <a
               :href="item.path"
-              class="flex lg:px-3 py-2 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors duration-300"
+              class="flex gap-1 lg:px-3 py-2 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors duration-300 items-center"
               :class="{
                 'font-bold': item.path === $route.path,
               }"
             >
+              <UIcon v-if="item.icon" :name="item.icon" />
               {{ item.title }}
+              <UBadge v-if="item.path === '/cart' && cart.length > 0"
+                >{{ cart.length }}
+              </UBadge>
             </a>
           </li>
           <UButton

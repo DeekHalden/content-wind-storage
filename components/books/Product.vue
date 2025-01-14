@@ -1,10 +1,14 @@
-\
 <script setup>
-defineProps({
+const props = defineProps({
   product: {
     type: Object,
     required: true,
   },
+});
+const addToCart = inject("addToCart");
+const cart = inject("cart");
+const count = computed(() => {
+  return cart.value.filter((id) => id == props.product.id).length;
 });
 </script>
 
@@ -31,6 +35,15 @@ defineProps({
         <h2 class="text-xl lg:text-3xl font-bold lg:tracking-tight">
           {{ product.name }}
         </h2>
+        <h3 class="text-lg lg:text-2xl font-bold lg:tracking-tight">
+          {{ product.price }}
+          <span v-if="count" class="text-sm text-gray-500">x {{ count }}</span>
+        </h3>
+        <div class="flex gap-2 mt-4">
+          <SharedButton @click="addToCart(product.id)">
+            Додати до кошика
+          </SharedButton>
+        </div>
         <p v-html="product.description" class="text-lg mt-4 text-slate-600"></p>
       </div>
     </div>

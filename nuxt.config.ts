@@ -4,7 +4,7 @@ export default defineNuxtConfig({
     preference: "light",
   },
   devtools: { enabled: true },
-  ssr: true,
+  ssr: false,
   target: "static",
   css: ["~/assets/css/main.css"],
 

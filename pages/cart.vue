@@ -90,7 +90,7 @@ function checkout() {
         </div>
       </div>
 
-      <template v-if="cart.length > 0">
+      <template v-if="mappedBooks.length > 0">
         <hr class="my-4" />
         <div class="flex justify-between items-end">
           <p class="text-sm font-semibold">Всього:</p>
@@ -101,7 +101,7 @@ function checkout() {
       <div class="flex justify-end">
         <UButton
           class="mt-4 text-center"
-          :disabled="cart.length === 0"
+          :disabled="mappedBooks.length === 0"
           color="primary"
           @click="checkout"
         >

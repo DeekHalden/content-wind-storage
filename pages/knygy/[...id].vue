@@ -2,9 +2,8 @@
 definePageMeta({
   layout: "landing",
 });
-const { t } = useI18n();
 const route = useRoute();
-const { data: book } = await useAsyncData("book", () =>
+const { data: book } = await useAsyncData("knygy", () =>
   queryContent(route.path).findOne()
 );
 if (!book.value) {

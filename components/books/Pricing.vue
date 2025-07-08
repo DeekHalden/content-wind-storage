@@ -58,17 +58,18 @@ const addVariantToCart = () => {
           {{ plan.name }}
         </h6>
         <p class="mt-3 text-md lg:text-xl font-bold text-black">
-          Від {{ plan.variants[0].price }} грн
+          Від {{ plan.variants?.[0]?.price }} грн
           <slot name="price" />
         </p>
         <div class="flex gap-2 mt-3">
+          {{ plan._path }}
           <SharedLink
             :href="plan._path || '#'"
             style-name="secondary"
             size="xs"
             class="w-1/2"
           >
-            {{ plan.button.text || "Get Started" }}
+            {{ plan.button?.text || "Get Started" }}
           </SharedLink>
           <!-- :href="plan._path || '#'" -->
           <!-- styleName="inverted" -->

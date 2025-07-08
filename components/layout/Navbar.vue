@@ -93,7 +93,7 @@ const cart = inject("cart");
               <UIcon v-if="item.icon" :name="item.icon" />
               {{ item.title }}
               <ClientOnly>
-                <UBadge v-if="item.path === '/cart' && cart.length > 0"
+                <UBadge v-if="item.path === '/korzyna' && cart.length > 0"
                   >{{ cart.length }}
                 </UBadge>
               </ClientOnly>

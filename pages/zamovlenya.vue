@@ -5,7 +5,7 @@ definePageMeta({
   layout: "landing",
 });
 const submitLoading = ref(false);
-const cart = inject("cart");
+const cart = inject("cart") as Ref<any[]>;
 if (!cart.value.length) {
   navigateTo("/");
 }
@@ -32,39 +32,44 @@ const submit = async () => {
     submitLoading.value = true;
     const response = await fetch(googleSheetsUrl, {
       method: "POST",
-      // mode: "no-cors", // TEMPORARY FIX
       redirect: "follow",
       headers: {
-        "Content-Type": "text/plain;charset=utf-8",
+        "Content-Type": "application/json",
       },
       body: JSON.stringify(form),
     });
-    console.log(response.data.value);
-    // if (response.data.error) {
-    //   toast.add({
-    //     title: "Помилка",
-    //     description: response.data.error,
-    //     color: "red",
-    //   });
-    // } else {
-    //   form.items = [];
-    //   cart.value = [];
-    //   navigateTo("/");
-    //   toast.add({
-    //     title: "Замовлення оформлено",
-    //     color: "green",
-    //   });
-    // }
-  } catch (error) {
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result.error) {
+      toast.add({
+        title: "Помилка",
+        description: result.error,
+        color: "red",
+      });
+    } else {
+      form.items = [];
+      cart.value = [];
+      navigateTo("/");
+      toast.add({
+        title: "Замовлення успішно оформлено",
+        description: "Ми зв'яжемося з вами найближчим часом",
+        color: "green",
+      });
+    }
+  } catch (error: any) {
     toast.add({
-      title: "Помилка",
-      description: error.message,
+      title: "Помилка відправки",
+      description: error.message || "Спробуйте ще раз пізніше",
       color: "red",
     });
   } finally {
     submitLoading.value = false;
   }
-  submitLoading.value = false;
 };
 </script>
 
@@ -74,17 +79,17 @@ const submit = async () => {
       <template v-slot:title>Оформлення замовлення</template>
     </SharedSectionhead>
     <UForm :state="form" class="gap-3 flex flex-col max-w-md mx-auto mt-12">
-      <UFormGroup label="Ім'я та прізвище" name="name">
-        <UInput v-model="form.name" />
+      <UFormGroup label="Ім'я та прізвище" name="name" required>
+        <UInput v-model="form.name" placeholder="Введіть ваше ім'я та прізвище" />
       </UFormGroup>
-      <UFormGroup label="Телефон" name="phone">
-        <UInput v-model="form.phone" />
+      <UFormGroup label="Телефон" name="phone" required>
+        <UInput v-model="form.phone" placeholder="+380XXXXXXXXX" />
       </UFormGroup>
-      <UFormGroup label="Місто" name="city">
-        <UInput v-model="form.city" />
+      <UFormGroup label="Місто" name="city" required>
+        <UInput v-model="form.city" placeholder="Назва міста" />
       </UFormGroup>
-      <UFormGroup label="Відділення" name="post">
-        <UInput v-model="form.post" />
+      <UFormGroup label="Відділення" name="post" required>
+        <UInput v-model="form.post" placeholder="Номер відділення або адреса" />
       </UFormGroup>
       <UButton
         color="primary"

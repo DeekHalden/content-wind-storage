@@ -3,36 +3,34 @@ definePageMeta({
   layout: "landing",
 });
 
-const cart = inject("cart");
-const removeFromCart = inject("removeFromCart");
-const clearCart = inject("clearCart");
-const addToCart = inject("addToCart");
-const removeOneItemFromCart = inject("removeOneItemFromCart");
+const cart = inject("cart") as Ref<any[]>;
+const removeFromCart = inject("removeFromCart") as (item: any) => void;
 const { data: books } = useAsyncData(
   "knygy",
   () => queryContent("knygy").find() || []
 );
 
 const mappedBooks = computed(() => {
+  if (!books.value) return [];
   return books.value
-    .filter((book) =>
-      book.variants.some((variant) => cart.value.includes(variant.id))
+    .filter((book: any) =>
+      book.variants.some((variant: any) => cart.value.includes(variant.id))
     )
-    .reduce((acc, book) => {
+    .reduce((acc: any[], book: any) => {
       const { variants, name } = book;
       const vars = variants
-        .map((variant) => {
-          variant.count = cart.value.filter((id) => id === variant.id).length;
+        .map((variant: any) => {
+          variant.count = cart.value.filter((id: any) => id === variant.id).length;
           return { ...variant, bookName: name, link: `/knygy/${book.id}` };
         })
-        .filter((variant) => variant.count > 0);
+        .filter((variant: any) => variant.count > 0);
       acc.push(...vars);
       return acc;
     }, []);
 });
 
 function getTotal() {
-  return mappedBooks.value.reduce((total, book) => {
+  return mappedBooks.value.reduce((total: number, book: any) => {
     return total + book.price * book.count;
   }, 0);
 }

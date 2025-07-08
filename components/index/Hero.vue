@@ -21,10 +21,10 @@
         {{ $t("index.hero.description") }}
       </p>
       <div class="flex flex-col gap-3 mt-6 sm:flex-row">
-        <SharedLink href="/books">{{
+        <SharedLink href="/knygy">{{
           $t("index.hero.button.text")
         }}</SharedLink>
-        <SharedLink href="/ideas">{{
+        <SharedLink href="/idejy">{{
           $t("index.hero.button.text2")
         }}</SharedLink>
       </div>

@@ -3,8 +3,8 @@ definePageMeta({
   layout: "landing",
 });
 
-const { data: books } = useAsyncData("books", () =>
-  queryContent("books").find()
+const { data: books } = useAsyncData("knygy", () =>
+  queryContent("knygy").find()
 );
 </script>
 

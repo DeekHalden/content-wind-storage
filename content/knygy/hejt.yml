@@ -19,7 +19,7 @@ variants:
     link: "/purchase/strong-paperback/great-adventure"
 button:
   text: "Деталі"
-  link: "/books/hejt"
+  link: "/knygy/hejt"
 price: "300 грн"
 popular: true
 image: "/img/books/hejt-krytyka.webp"

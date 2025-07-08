@@ -2,8 +2,8 @@
 definePageMeta({
   layout: "landing",
 });
-const { data: popularBooks } = useAsyncData("books", () =>
-  queryContent("books").where({ popular: true }).find()
+const { data: popularBooks } = useAsyncData("knygy", () =>
+  queryContent("knygy").where({ popular: true }).find()
 );
 </script>
 

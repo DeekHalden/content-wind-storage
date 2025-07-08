@@ -19,7 +19,7 @@ variants:
     link: "/purchase/strong-paperback/great-adventure"
 button:
   text: "Деталі"
-  link: "/books/samoocinka"
+  link: "/knygy/samoocinka"
 price: "300 грн"
 popular: true
 image: "/img/books/samoocinka.webp"

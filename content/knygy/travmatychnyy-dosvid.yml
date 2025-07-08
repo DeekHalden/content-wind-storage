@@ -19,7 +19,7 @@ variants:
     link: "/purchase/strong-paperback/great-adventure"
 button:
   text: "Деталі"
-  link: "/books/travmatychnyy-dosvid"
+  link: "/knygy/travmatychnyy-dosvid"
 price: "300 грн"
 popular: true
 image: "/img/books/travmatychyy-dosvid.png"

@@ -9,8 +9,8 @@ const clearCart = inject("clearCart");
 const addToCart = inject("addToCart");
 const removeOneItemFromCart = inject("removeOneItemFromCart");
 const { data: books } = useAsyncData(
-  "books",
-  () => queryContent("books").find() || []
+  "knygy",
+  () => queryContent("knygy").find() || []
 );
 
 const mappedBooks = computed(() => {
@@ -23,7 +23,7 @@ const mappedBooks = computed(() => {
       const vars = variants
         .map((variant) => {
           variant.count = cart.value.filter((id) => id === variant.id).length;
-          return { ...variant, bookName: name, link: `/books/${book.id}` };
+          return { ...variant, bookName: name, link: `/knygy/${book.id}` };
         })
         .filter((variant) => variant.count > 0);
       acc.push(...vars);
@@ -37,7 +37,7 @@ function getTotal() {
   }, 0);
 }
 function checkout() {
-  navigateTo("/checkout");
+  navigateTo("/zamovlenya");
 }
 </script>
 

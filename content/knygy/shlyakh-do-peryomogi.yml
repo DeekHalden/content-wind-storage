@@ -19,7 +19,7 @@ variants:
     link: "/purchase/strong-paperback/great-adventure"
 button:
   text: "Деталі"
-  link: "/books/shlyakh-do-peryomogi"
+  link: "/knygy/shlyakh-do-peryomogi"
 price: "300 грн"
 popular: false
 images:

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const googleSheetsUrl =
-  "https://script.google.com/macros/s/AKfycbzVHPb1DLT4f3fAWwjdRPkKrU3sK5ywRQCOq-cTDOFLUkCNQb1SSmwUuNrFeYp6_krlzg/exec";
+  "https://script.google.com/macros/s/AKfycbxWykSQEvtN3FTurXY3G8pXhWiwYQEI1w0_QGkZ5k8r/dev";
 definePageMeta({
   layout: "landing",
 });
@@ -33,7 +33,10 @@ const submit = async () => {
     const response = await fetch(googleSheetsUrl, {
       method: "POST",
       // mode: "no-cors", // TEMPORARY FIX
-      headers: { "Content-Type": "application/json" },
+      redirect: "follow",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8",
+      },
       body: JSON.stringify(form),
     });
     console.log(response.data.value);

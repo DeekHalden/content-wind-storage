@@ -8,23 +8,23 @@ const menuitems = [
   },
   {
     title: t("navbar.books"),
-    path: "/books",
+    path: "/knygy",
   },
   {
     title: t("navbar.ideas"),
-    path: "/ideas",
+    path: "/idejy",
   },
   {
     title: t("navbar.about"),
-    path: "/about",
+    path: "/pro-mene",
   },
   {
     title: t("navbar.contact"),
-    path: "/contacts",
+    path: "/kontakty",
   },
   {
     title: t("navbar.cart"),
-    path: "/cart",
+    path: "/korzyna",
     icon: "i-heroicons-shopping-cart-20-solid",
   },
 ];

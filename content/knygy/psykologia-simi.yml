@@ -19,7 +19,7 @@ variants:
     link: "/purchase/strong-paperback/great-adventure"
 button:
   text: "Деталі"
-  link: "/books/psykologia-simi"
+  link: "/knygy/psykologia-simi"
 price: "300 грн"
 popular: false
 image: "/img/books/psykologia-simi.jpg"

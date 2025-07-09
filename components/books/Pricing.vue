@@ -62,7 +62,6 @@ const addVariantToCart = () => {
           <slot name="price" />
         </p>
         <div class="flex gap-2 mt-3">
-          {{ plan._path }}
           <SharedLink
             :href="plan._path || '#'"
             style-name="secondary"

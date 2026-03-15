@@ -23,7 +23,41 @@ useSeoMeta({
   title: page.value?.title,
   ogTitle: page.value?.title,
   description: page.value?.description,
-  ogDescription: page.value?.description
+  ogDescription: page.value?.description,
+  ogImage: page.value?.cover,
+  twitterImage: page.value?.cover,
+  ogType: 'book'
+})
+
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Book',
+      name: page.value?.title,
+      description: page.value?.description,
+      image: page.value?.cover,
+      author: {
+        '@type': 'Person',
+        name: 'Тетяна Кулікова'
+      },
+      publisher: {
+        '@type': 'Person',
+        name: 'Тетяна Кулікова'
+      },
+      inLanguage: 'uk',
+      numberOfPages: page.value?.pages,
+      genre: page.value?.category,
+      offers: page.value?.prices?.map((p: any) => ({
+        '@type': 'Offer',
+        price: parseInt(p.price),
+        priceCurrency: 'UAH',
+        availability: 'https://schema.org/InStock',
+        name: p.format
+      }))
+    })
+  }]
 })
 </script>
 

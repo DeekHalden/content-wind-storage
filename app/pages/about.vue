@@ -16,7 +16,27 @@ useSeoMeta({
   title: page.value?.seo?.title || page.value?.title,
   ogTitle: page.value?.seo?.title || page.value?.title,
   description: page.value?.seo?.description || page.value?.description,
-  ogDescription: page.value?.seo?.description || page.value?.description
+  ogDescription: page.value?.seo?.description || page.value?.description,
+  ogImage: '/images/books/book1.png'
+})
+
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Тетяна Кулікова',
+      jobTitle: 'Психолог',
+      description: page.value?.seo?.description || page.value?.description,
+      url: 'https://kulikova.pp.ua/about',
+      image: 'https://kulikova.pp.ua/images/books/book1.png',
+      sameAs: [
+        'https://t.me/with_Kulikova',
+        'https://instagram.com/with_Kulikova'
+      ]
+    })
+  }]
 })
 </script>
 

@@ -19,7 +19,11 @@ useHead({
 
 useSeoMeta({
   titleTemplate: '%s — Тетяна Кулікова | Психолог',
-  twitterCard: 'summary_large_image'
+  twitterCard: 'summary_large_image',
+  ogSiteName: 'Тетяна Кулікова | Психолог',
+  ogType: 'website',
+  ogLocale: 'uk_UA',
+  author: 'Тетяна Кулікова'
 })
 
 </script>

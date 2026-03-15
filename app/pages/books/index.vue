@@ -6,7 +6,7 @@ const { data: books } = await useAsyncData('books', () => {
 })
 
 function telegramOrderUrl(bookTitle: string) {
-  const text = encodeURIComponent(`Привіт! Хочу замовити книгу «${bookTitle}»`)
+  const text = encodeURIComponent(`Привіт! Пишу з сайту. Хочу замовити книгу «${bookTitle}»`)
   return `${global.meetingLink}?text=${text}`
 }
 
@@ -86,7 +86,7 @@ useSeoMeta({
                 size="sm"
                 :to="telegramOrderUrl(book.title)"
                 target="_blank"
-                @click.prevent.stop
+                @click.stop
               />
             </div>
           </div>

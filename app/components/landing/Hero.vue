@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <section class="hero-glow">
+  <section class="hero-glow dot-pattern">
     <UPageSection
       :ui="{
         container: 'py-16 sm:py-20 lg:py-28'
@@ -44,7 +44,7 @@ defineProps<{
             :animate="{ opacity: 1, y: 0 }"
             :transition="{ duration: 0.6, delay: 0.25 }"
           >
-            <p class="mt-6 text-lg sm:text-xl text-toned max-w-xl mx-auto lg:mx-0 text-balance leading-relaxed">
+            <p class="mt-6 text-lg sm:text-xl text-toned max-w-xl mx-auto lg:mx-0 leading-relaxed font-accent">
               {{ page.description }}
             </p>
           </Motion>
@@ -57,6 +57,7 @@ defineProps<{
             <div class="mt-8 flex flex-col sm:flex-row items-center lg:items-start gap-4">
               <UButton
                 v-bind="page.hero.link"
+                class="shine-sweep"
               />
               <p class="text-sm text-muted">
                 Доставка Новою Поштою по всій Україні
@@ -71,11 +72,12 @@ defineProps<{
           :transition="{ duration: 0.8, delay: 0.15 }"
           class="order-1 lg:order-2 shrink-0"
         >
-          <div class="relative">
-            <div class="absolute -inset-4 rounded-2xl bg-primary/5 blur-2xl" />
+          <div class="relative book-tilt">
+            <div class="absolute -inset-6 rounded-3xl bg-primary/5 blur-3xl" />
+            <div class="absolute -inset-8 rounded-3xl bg-primary/3 blur-[60px]" />
             <NuxtImg
               :src="page.hero.cover"
-              alt="Обкладинка книги «Шлях до себе»"
+              alt="Обкладинка книги"
               width="320"
               height="460"
               class="relative rounded-xl shadow-2xl ring-1 ring-default"

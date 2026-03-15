@@ -12,7 +12,7 @@ defineProps<{
       container: 'gap-8'
     }"
   >
-    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8">
+    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 accent-border-left">
       <Motion
         :initial="{ opacity: 0, scale: 0.95 }"
         :while-in-view="{ opacity: 1, scale: 1 }"
@@ -20,13 +20,16 @@ defineProps<{
         :in-view-options="{ once: true }"
         class="shrink-0"
       >
-        <NuxtImg
-          :src="page.about.photo"
-          :alt="page.about.title"
-          width="180"
-          height="180"
-          class="rounded-2xl ring-2 ring-default ring-offset-2 ring-offset-(--ui-bg) object-cover aspect-square"
-        />
+        <div class="relative">
+          <div class="absolute -inset-2 rounded-3xl bg-primary/5 blur-xl" />
+          <NuxtImg
+            :src="page.about.photo"
+            :alt="page.about.title"
+            width="160"
+            height="160"
+            class="relative rounded-2xl ring-2 ring-default ring-offset-2 ring-offset-(--ui-bg) object-cover aspect-square sm:size-44"
+          />
+        </div>
       </Motion>
 
       <div>
@@ -39,7 +42,7 @@ defineProps<{
           <h2 class="text-2xl sm:text-3xl font-semibold text-highlighted">
             {{ page.about.title }}
           </h2>
-          <p class="mt-3 text-toned leading-relaxed max-w-2xl">
+          <p class="mt-3 text-toned leading-relaxed max-w-2xl font-accent text-base sm:text-lg">
             {{ page.about.description }}
           </p>
         </Motion>
@@ -50,7 +53,7 @@ defineProps<{
           :transition="{ duration: 0.5, delay: 0.2 }"
           :in-view-options="{ once: true }"
         >
-          <div class="mt-5 flex flex-wrap gap-2">
+          <div class="mt-4 flex flex-wrap gap-2">
             <UBadge
               v-for="(cred, i) in page.about.credentials"
               :key="i"

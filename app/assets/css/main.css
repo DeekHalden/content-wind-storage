@@ -348,3 +348,107 @@ body {
     0 4px 16px rgba(0, 0, 0, 0.2),
     0 12px 32px rgba(0, 0, 0, 0.2);
 }
+
+/* ── Design accents ──────────────────────────────────────────────────────── */
+
+/* Serif accent — for quotes, subtitles, editorial touches */
+.font-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Decorative dot grid pattern */
+.dot-pattern {
+  background-image: radial-gradient(circle, rgba(77, 130, 89, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .dot-pattern {
+  background-image: radial-gradient(circle, rgba(143, 184, 154, 0.06) 1px, transparent 1px);
+}
+
+/* Ornamental line — thin accent divider */
+.ornament-line {
+  position: relative;
+}
+
+.ornament-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-green-400), transparent);
+}
+
+.dark .ornament-line::before {
+  background: linear-gradient(90deg, transparent, var(--color-green-600), transparent);
+}
+
+/* Book cover tilt on hover */
+.book-tilt {
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.book-tilt:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+/* Subtle shine sweep on buttons */
+.shine-sweep {
+  position: relative;
+  overflow: clip;
+}
+
+.shine-sweep::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.shine-sweep:hover::after {
+  left: 125%;
+}
+
+/* Floating leaf decoration (pseudo-element) */
+.leaf-accent::after {
+  content: "🌿";
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Pull quote — large italic serif */
+.pull-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--ui-text-toned);
+}
+
+/* Section with subtle left accent border */
+.accent-border-left {
+  border-left: 3px solid var(--color-green-300);
+  padding-left: 1.25rem;
+}
+
+.dark .accent-border-left {
+  border-left-color: var(--color-green-700);
+}

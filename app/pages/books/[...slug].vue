@@ -8,7 +8,7 @@ const { data: page } = await useAsyncData(`book-${route.path}`, () => {
 
 const telegramOrderUrl = computed(() => {
   if (!page.value) return global.meetingLink
-  const text = encodeURIComponent(`Привіт! Хочу замовити книгу «${page.value.title}»`)
+  const text = encodeURIComponent(`Привіт! Пишу з сайту. Хочу замовити книгу «${page.value.title}»`)
   return `${global.meetingLink}?text=${text}`
 })
 if (!page.value) {

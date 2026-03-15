@@ -15,7 +15,7 @@ defineProps<{
       title: 'text-2xl sm:text-3xl font-semibold'
     }"
   >
-    <div class="grid sm:grid-cols-2 gap-6">
+    <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">
       <Motion
         v-for="(item, index) in page.benefits.items"
         :key="index"
@@ -24,8 +24,8 @@ defineProps<{
         :transition="{ delay: 0.1 * index, duration: 0.5 }"
         :in-view-options="{ once: true }"
       >
-        <div class="flex gap-4 p-5 rounded-xl bg-elevated/50 border border-default hover:border-accented transition-colors">
-          <div class="shrink-0 flex items-center justify-center size-11 rounded-lg bg-primary/10 text-primary">
+        <div class="feature-card flex gap-4 p-4 sm:p-5 rounded-xl bg-elevated/50 border border-default hover:border-accented">
+          <div class="shrink-0 flex items-center justify-center size-10 sm:size-11 rounded-xl bg-primary/10 text-primary">
             <UIcon
               :name="item.icon"
               class="size-5"

@@ -27,6 +27,7 @@ export default defineAppConfig({
       alt: "Фото автора",
     },
     meetingLink: "https://t.me/with_Kulikova",
+    telegramBaseUrl: "https://t.me/with_Kulikova",
     email: "author@example.com",
   },
   ui: {
@@ -99,6 +100,9 @@ export default defineAppConfig({
     card: {
       slots: {
         root: "glass rounded-lg overflow-hidden border border-default",
+        body: "p-3 sm:p-6",
+        header: "p-3 sm:p-6",
+        footer: "p-3 sm:p-6",
       },
       variants: {
         variant: {
@@ -130,7 +134,7 @@ export default defineAppConfig({
     links: [
       {
         icon: "i-simple-icons-telegram",
-        to: "https://t.me/with_Kulikova",
+        to: "https://t.me/with_Kulikova?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82!%20%D0%9F%D0%B8%D1%88%D1%83%20%D0%B7%20%D1%81%D0%B0%D0%B9%D1%82%D1%83",
         target: "_blank",
         "aria-label": "Telegram",
       },

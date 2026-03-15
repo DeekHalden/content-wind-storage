@@ -9,7 +9,7 @@ defineProps<{
 <template>
   <section
     v-if="page.cta"
-    class="hero-glow"
+    class="hero-glow dot-pattern"
   >
     <UPageSection
       :ui="{
@@ -21,17 +21,18 @@ defineProps<{
         :while-in-view="{ opacity: 1, y: 0 }"
         :transition="{ duration: 0.6 }"
         :in-view-options="{ once: true }"
-        class="text-center max-w-lg mx-auto"
+        class="text-center max-w-lg mx-auto relative ornament-line pt-8"
       >
         <h2 class="text-2xl sm:text-3xl font-semibold text-highlighted">
           {{ page.cta.title }}
         </h2>
-        <p class="mt-4 text-toned">
+        <p class="mt-4 text-toned font-accent">
           {{ page.cta.description }}
         </p>
         <div class="mt-8">
           <UButton
             v-bind="page.cta.link"
+            class="shine-sweep"
           />
         </div>
       </Motion>

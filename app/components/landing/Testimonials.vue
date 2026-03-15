@@ -15,11 +15,11 @@ defineProps<{
     <UCarousel
       v-slot="{ item }"
       :items="page.testimonials"
-      :autoplay="{ delay: 4000 }"
+      :autoplay="{ delay: 5000 }"
       loop
       dots
       :ui="{
-        viewport: '-mx-4 sm:-mx-12 lg:-mx-16 bg-elevated/50 max-w-(--ui-container)'
+        viewport: '-mx-4 sm:-mx-12 lg:-mx-16 bg-elevated/30 max-w-(--ui-container) rounded-2xl'
       }"
     >
       <UPageCTA
@@ -27,8 +27,8 @@ defineProps<{
         variant="naked"
         class="rounded-none"
         :ui="{
-          container: 'sm:py-12 lg:py-12 sm:gap-8',
-          description: '!text-base text-balance before:content-[open-quote] before:text-5xl lg:before:text-7xl before:inline-block before:text-dimmed before:absolute before:-ml-6 lg:before:-ml-10 before:-mt-2 lg:before:-mt-4 after:content-[close-quote] after:text-5xl lg:after:text-7xl after:inline-block after:text-dimmed after:absolute after:mt-1 lg:after:mt-0 after:ml-1 lg:after:ml-2'
+          container: 'sm:py-12 lg:py-14 sm:gap-8',
+          description: '!text-base sm:!text-lg font-accent text-balance before:content-[open-quote] before:text-5xl lg:before:text-7xl before:inline-block before:text-primary/30 before:absolute before:-ml-6 lg:before:-ml-10 before:-mt-2 lg:before:-mt-4 after:content-[close-quote] after:text-5xl lg:after:text-7xl after:inline-block after:text-primary/30 after:absolute after:mt-1 lg:after:mt-0 after:ml-1 lg:after:ml-2'
         }"
       >
         <UUser

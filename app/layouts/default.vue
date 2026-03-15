@@ -8,5 +8,6 @@
       <slot />
       <AppFooter />
     </UContainer>
+    <FloatingTelegram />
   </div>
 </template>

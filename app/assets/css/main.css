@@ -107,6 +107,11 @@
   }
 }
 
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
 /* Header bottom edge — neutral, not brand-colored */
 .header-glow {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);

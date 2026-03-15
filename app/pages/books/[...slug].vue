@@ -4,11 +4,16 @@ const { global } = useAppConfig()
 
 const toast = useToast()
 
+const pageUrl = `https://kulikova.pp.ua${route.path}`
+
 function copyLink() {
-  const url = `https://kulikova.pp.ua${route.path}`
-  navigator.clipboard.writeText(url)
+  navigator.clipboard.writeText(pageUrl)
   toast.add({ title: 'Посилання скопійовано', color: 'success' })
 }
+
+const telegramShareUrl = computed(() =>
+  `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(page.value?.title ?? '')}`
+)
 
 const { data: page } = await useAsyncData(`book-${route.path}`, () => {
   return queryCollection('books').path(route.path).first()
@@ -217,7 +222,16 @@ useHead({
 
       <div class="mt-10 pt-8 border-t border-default">
         <p class="text-sm text-muted mb-3">Поділитися</p>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
+          <UButton
+            icon="i-simple-icons-telegram"
+            label="Telegram"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            :to="telegramShareUrl"
+            target="_blank"
+          />
           <UButton
             icon="i-lucide-link"
             label="Скопіювати посилання"

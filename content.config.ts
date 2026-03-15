@@ -110,6 +110,16 @@ export default defineContentConfig({
         content: z.object({}),
         images: z.array(createImageSchema())
       })
+    }),
+    blog: defineCollection({
+      type: 'page',
+      source: 'blog/*.md',
+      schema: z.object({
+        date: z.string(),
+        category: z.string(),
+        bookSlug: z.string().optional(),
+        readTime: z.number().optional()
+      })
     })
   }
 })

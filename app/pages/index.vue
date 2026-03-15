@@ -53,6 +53,7 @@ useHead({
     <LandingHero :page />
     <LandingStats :page />
     <LandingBenefits :page />
+    <LandingBooksPreview />
     <LandingAbout :page />
     <LandingTestimonials :page />
     <LandingFAQ :page />

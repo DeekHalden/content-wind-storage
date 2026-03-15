@@ -35,4 +35,49 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog/artterapiya-ta-heyt</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog/krytyka-vid-blyzkyh</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog/samotsinnist-ta-samoocinka</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog/yak-pidvyshhyty-samoocinkу</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog/travmatychnyi-dosvid-shcho-tse</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog/vyhoryanya-ta-vidnovlennya</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog/chomu-vazhlyvo-hovoryty-pro-dosvid</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kulikova.pp.ua/blog/nezlamnist-tse-vybir</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

@@ -12,10 +12,12 @@ function telegramOrderUrl(bookTitle: string) {
 
 useSeoMeta({
   title: 'Книги',
-  ogTitle: 'Книги',
+  ogTitle: 'Книги — Тетяна Кулікова | Психолог',
   description: 'Книги з психології від Тетяни Кулікової. Арттерапія, травматерапія, самооцінка, натхнення.',
   ogDescription: 'Книги з психології від Тетяни Кулікової. Арттерапія, травматерапія, самооцінка, натхнення.',
-  ogImage: '/images/books/book1.png'
+  ogImage: 'https://kulikova.pp.ua/images/books/book1.png',
+  ogImageWidth: 800,
+  ogImageHeight: 600
 })
 </script>
 

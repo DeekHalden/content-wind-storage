@@ -37,8 +37,10 @@ useSeoMeta({
   ogTitle: page.value?.title,
   description: page.value?.description,
   ogDescription: page.value?.description,
-  ogImage: page.value?.cover,
-  twitterImage: page.value?.cover,
+  ogImage: page.value?.cover ? `https://kulikova.pp.ua${page.value.cover}` : 'https://kulikova.pp.ua/images/books/book1.png',
+  ogImageWidth: 800,
+  ogImageHeight: 600,
+  twitterImage: page.value?.cover ? `https://kulikova.pp.ua${page.value.cover}` : undefined,
   ogType: 'book'
 })
 

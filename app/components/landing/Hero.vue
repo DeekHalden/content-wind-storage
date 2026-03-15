@@ -80,6 +80,8 @@ defineProps<{
               alt="Обкладинка книги"
               width="320"
               height="460"
+              loading="eager"
+              fetchpriority="high"
               class="relative rounded-xl shadow-2xl ring-1 ring-default"
             />
           </div>

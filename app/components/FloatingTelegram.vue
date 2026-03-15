@@ -7,7 +7,7 @@ const telegramUrl = `${global.meetingLink}?text=${encodeURIComponent('Приві
   <a
     :href="telegramUrl"
     target="_blank"
-    rel="noopener"
+    rel="noopener noreferrer"
     class="lg:hidden fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-full gradient-primary text-white shadow-lg hover:brightness-110 active:scale-95 transition-all"
     aria-label="Написати в Telegram"
   >

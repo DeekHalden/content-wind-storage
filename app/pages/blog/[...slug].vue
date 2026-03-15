@@ -33,11 +33,19 @@ const telegramOrderUrl = computed(() => {
   return `${global.meetingLink}?text=${text}`
 })
 
+const bookCoverAbsolute = computed(() =>
+  relatedBook.value?.cover ? `https://kulikova.pp.ua${relatedBook.value.cover}` : undefined
+)
+
 useSeoMeta({
   title: post.value?.title,
   ogTitle: post.value?.title,
   description: post.value?.description,
   ogDescription: post.value?.description,
+  ogImage: bookCoverAbsolute.value ?? 'https://kulikova.pp.ua/images/books/book1.png',
+  ogImageWidth: 800,
+  ogImageHeight: 600,
+  twitterImage: bookCoverAbsolute.value ?? 'https://kulikova.pp.ua/images/books/book1.png',
   ogType: 'article',
   articlePublishedTime: post.value?.date,
   articleAuthor: 'Тетяна Кулікова',

@@ -12,6 +12,7 @@ useHead({
   link: [
     { rel: 'icon', href: '/favicon.ico' },
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+    { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
     { rel: 'dns-prefetch', href: 'https://t.me' }
   ],
   htmlAttrs: {

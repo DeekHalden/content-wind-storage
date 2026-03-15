@@ -16,7 +16,8 @@ useHead({
 
 useSeoMeta({
   title: 'Сторінку не знайдено',
-  description: 'Вибачте, але цю сторінку не вдалося знайти.'
+  description: 'Вибачте, але цю сторінку не вдалося знайти.',
+  robots: 'noindex, nofollow'
 })
 
 

@@ -17,7 +17,9 @@ useSeoMeta({
   ogTitle: page.value?.seo?.title || page.value?.title,
   description: page.value?.seo?.description || page.value?.description,
   ogDescription: page.value?.seo?.description || page.value?.description,
-  ogImage: '/images/books/book1.png'
+  ogImage: 'https://kulikova.pp.ua/images/books/book1.png',
+  ogImageWidth: 800,
+  ogImageHeight: 600
 })
 
 useHead({
@@ -30,7 +32,7 @@ useHead({
       jobTitle: 'Психолог',
       description: page.value?.seo?.description || page.value?.description,
       url: 'https://kulikova.pp.ua/about',
-      image: 'https://kulikova.pp.ua/images/books/book1.png',
+      image: 'https://kulikova.pp.ua/og-author.jpg',
       sameAs: [
         'https://t.me/with_Kulikova',
         'https://instagram.com/with_Kulikova'

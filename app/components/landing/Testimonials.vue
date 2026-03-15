@@ -15,7 +15,7 @@ defineProps<{
     <UCarousel
       v-slot="{ item }"
       :items="page.testimonials"
-      :autoplay="{ delay: 5000 }"
+      :autoplay="{ delay: 5000, pauseOnHover: true }"
       loop
       dots
       :ui="{

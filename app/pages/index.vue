@@ -15,8 +15,10 @@ useSeoMeta({
   ogTitle: page.value?.seo.title || page.value?.title,
   description: page.value?.seo.description || page.value?.description,
   ogDescription: page.value?.seo.description || page.value?.description,
-  ogImage: '/images/books/book1.png',
-  twitterImage: '/images/books/book1.png'
+  ogImage: 'https://kulikova.pp.ua/images/books/book1.png',
+  ogImageWidth: 800,
+  ogImageHeight: 600,
+  twitterImage: 'https://kulikova.pp.ua/images/books/book1.png'
 })
 
 useHead({

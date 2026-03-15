@@ -320,9 +320,19 @@ summary,
 }
 
 /* Prevent horizontal scroll caused by absolutely-positioned gradient blobs */
-html,
 body {
   overflow-x: hidden;
+}
+
+/* Respect user motion preferences — disables Motion-V animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Page transition — relaxed fade */

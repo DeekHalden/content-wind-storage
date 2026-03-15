@@ -19,6 +19,10 @@ defineProps<{
     <img
       :src="image.src"
       :alt="image.alt"
+      width="128"
+      height="128"
+      loading="lazy"
+      decoding="async"
       class="size-32 object-cover"
     >
     <span class="w-32 text-xs text-black font-serif font-medium text-center mt-2">

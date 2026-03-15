@@ -2,6 +2,14 @@
 const route = useRoute()
 const { global } = useAppConfig()
 
+const toast = useToast()
+
+function copyLink() {
+  const url = `https://kulikova.pp.ua${route.path}`
+  navigator.clipboard.writeText(url)
+  toast.add({ title: 'Посилання скопійовано', color: 'success' })
+}
+
 const { data: page } = await useAsyncData(`book-${route.path}`, () => {
   return queryCollection('books').path(route.path).first()
 })
@@ -205,6 +213,20 @@ useHead({
           :to="telegramOrderUrl"
           target="_blank"
         />
+      </div>
+
+      <div class="mt-10 pt-8 border-t border-default">
+        <p class="text-sm text-muted mb-3">Поділитися</p>
+        <div class="flex gap-2">
+          <UButton
+            icon="i-lucide-link"
+            label="Скопіювати посилання"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            @click="copyLink"
+          />
+        </div>
       </div>
     </UPageSection>
   </UPage>

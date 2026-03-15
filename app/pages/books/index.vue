@@ -45,6 +45,7 @@ useSeoMeta({
             :alt="book.title"
             width="200"
             height="290"
+            loading="lazy"
             class="rounded-lg shadow-lg ring-1 ring-default self-center sm:self-start shrink-0"
           />
           <div class="flex flex-col gap-3">

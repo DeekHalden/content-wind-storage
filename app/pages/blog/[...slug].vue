@@ -123,6 +123,7 @@ useHead({
               :alt="relatedBook.title"
               width="72"
               height="100"
+              loading="lazy"
               class="rounded-md shadow-md ring-1 ring-default shrink-0"
             />
             <div class="flex-1 min-w-0">

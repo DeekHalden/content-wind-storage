@@ -28,6 +28,7 @@ const { data: books } = await useAsyncData('index-books', () =>
             :alt="book.title"
             width="256"
             height="370"
+            loading="lazy"
             class="rounded-lg shadow-lg ring-1 ring-default w-full aspect-[7/10] object-cover"
           />
         </div>

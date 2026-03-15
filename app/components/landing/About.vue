@@ -27,6 +27,7 @@ defineProps<{
             :alt="page.about.title"
             width="160"
             height="160"
+            loading="lazy"
             class="relative rounded-2xl ring-2 ring-default ring-offset-2 ring-offset-(--ui-bg) object-cover aspect-square sm:size-44"
           />
         </div>

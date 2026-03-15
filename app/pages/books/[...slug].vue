@@ -101,6 +101,8 @@ useHead({
         :alt="page.title"
         width="280"
         height="400"
+        loading="eager"
+        fetchpriority="high"
         class="rounded-lg shadow-xl ring-1 ring-default"
       />
     </UPageHero>
